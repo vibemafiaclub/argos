@@ -9,10 +9,7 @@ const workspaceRoot = path.resolve(process.cwd(), '../..')
 const config: NextConfig = {
   outputFileTracingRoot: workspaceRoot,
   transpilePackages: ['@argos/shared'],
-  images: {
-    dangerouslyAllowSVG: true,
-    contentSecurityPolicy: "default-src 'self'; script-src 'none'; sandbox;",
-  },
+
   async headers() {
     return [
       {
@@ -31,12 +28,21 @@ const config: NextConfig = {
             value: 'strict-origin-when-cross-origin',
           },
           {
+            key: 'Strict-Transport-Security',
+            value: 'max-age=31536000; includeSubDomains; preload',
+          },
+          {
             key: 'Permissions-Policy',
             value: 'camera=(), microphone=(), geolocation=()',
           },
         ],
       },
     ]
+  },
+
+  images: {
+    dangerouslyAllowSVG: true,
+    contentSecurityPolicy: "default-src 'self'; script-src 'none'; sandbox;",
   },
 }
 
